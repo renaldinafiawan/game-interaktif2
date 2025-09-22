@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground HTML & CSS Interaktif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .example-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .example-item:hover {
+            border-color: #4facfe;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.2);
+        }
+
+        .example-item.active {
+            border-color: #4facfe;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .example-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .example-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .display-area {
+            flex: 1;
+            padding: 20px;
+            background: white;
+        }
+
+        .display-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .display-title {
+            font-size: 1.5rem;
+            color: #495057;
+        }
+
+        .code-toggle {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .code-toggle:hover {
+            background: #495057;
+        }
+
+        .demo-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 300px;
+            border: 2px solid #e9ecef;
+        }
+
+        .code-container {
+            display: none;
+            background: #2d3748;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .code-container.show {
+            display: block;
+        }
+
+        /* Example Styles */
+        .animated-button {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .animated-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .card-flip {
+            background-color: transparent;
+            width: 200px;
+            height: 200px;
+            perspective: 1000px;
+            margin: 20px auto;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-flip:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .card-front {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+
+        .card-back {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            transform: rotateY(180deg);
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .accordion {
+            background-color: #eee;
+            color: #444;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+            transition: 0.4s;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+
+        .accordion.active, .accordion:hover {
+            background-color: #ccc;
+        }
+
+        .panel {
+            padding: 0 18px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .tabs {
+            display: flex;
+            background-color: #f1f1f1;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .tab {
+            background-color: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            transition: 0.3s;
+            flex: 1;
+        }
+
+        .tab:hover {
+            background-color: #ddd;
+        }
+
+        .tab.active {
+            background-color: #ccc;
+        }
+
+        .tabcontent {
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border-radius: 0 0 10px 10px;
+            border-top: none;
+        }
+
+        .tabcontent.active {
+            display: block;
+        }
+
+        .slider {
+            width: 100%;
+            height: 25px;
+            border-radius: 5px;
+            background: #d3d3d3;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            margin: 20px 0;
+        }
+
+        .slider:hover {
+            opacity: 1;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #4facfe;
+            cursor: pointer;
+        }
+
+        .color-picker-demo {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .color-display {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 20px auto;
+            border: 3px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-area.dragover {
+            border-color: #4facfe;
+            background-color: #f0f8ff;
+        }
+
+        .draggable-item {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 10px;
+            cursor: move;
+            user-select: none;
+        }
+
+        .calculator {
+            background: #333;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .calc-display {
+            background: #000;
+            color: #fff;
+            font-size: 2rem;
+            padding: 20px;
+            text-align: right;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .calc-btn:hover {
+            background: #777;
+        }
+
+        .calc-btn.operator {
+            background: #ff9500;
+        }
+
+        .calc-btn.operator:hover {
+            background: #ffad33;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .weather-widget {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .weather-temp {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .weather-desc {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Playground HTML & CSS</h1>
+            <p>Pilih contoh program interaktif di bawah ini untuk melihat demo dan kodenya</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>📋 Daftar Contoh Program</h3>
+                
+                <div class="example-item active" data-example="button">
+                    <div class="example-title">🔘 Animated Button</div>
+                    <div class="example-desc">Tombol dengan efek hover animasi</div>
+                </div>
+                
+                <div class="example-item" data-example="card">
+                    <div class="example-title">🃏 Flip Card</div>
+                    <div class="example-desc">Kartu yang bisa dibalik dengan hover</div>
+                </div>
+                
+                <div class="example-item" data-example="loading">
+                    <div class="example-title">⏳ Loading Spinner</div>
+                    <div class="example-desc">Animasi loading berputar</div>
+                </div>
+                
+                <div class="example-item" data-example="progress">
+                    <div class="example-title">📊 Progress Bar</div>
+                    <div class="example-desc">Bar progress yang bisa diatur</div>
+                </div>
+                
+                <div class="example-item" data-example="modal">
+                    <div class="example-title">🪟 Modal Dialog</div>
+                    <div class="example-desc">Pop-up modal interaktif</div>
+                </div>
+                
+                <div class="example-item" data-example="tooltip">
+                    <div class="example-title">💬 Tooltip</div>
+                    <div class="example-desc">Tooltip yang muncul saat hover</div>
+                </div>
+                
+                <div class="example-item" data-example="accordion">
+                    <div class="example-title">📁 Accordion</div>
+                    <div class="example-desc">Menu accordion yang bisa dibuka tutup</div>
+                </div>
+                
+                <div class="example-item" data-example="tabs">
+                    <div class="example-title">📑 Tab Navigation</div>
+                    <div class="example-desc">Navigasi dengan tab</div>
+                </div>
+                
+                <div class="example-item" data-example="slider">
+                    <div class="example-title">🎚️ Range Slider</div>
+                    <div class="example-desc">Slider untuk mengatur nilai</div>
+                </div>
+                
+                <div class="example-item" data-example="colorpicker">
+                    <div class="example-title">🎨 Color Picker</div>
+                    <div class="example-desc">Pemilih warna interaktif</div>
+                </div>
+                
+                <div class="example-item" data-example="dragdrop">
+                    <div class="example-title">🖱️ Drag & Drop</div>
+                    <div class="example-desc">Area drag and drop</div>
+                </div>
+                
+                <div class="example-item" data-example="calculator">
+                    <div class="example-title">🧮 Calculator</div>
+                    <div class="example-desc">Kalkulator sederhana</div>
+                </div>
+                
+                <div class="example-item" data-example="gallery">
+                    <div class="example-title">🖼️ Image Gallery</div>
+                    <div class="example-desc">Galeri gambar responsif</div>
+                </div>
+                
+                <div class="example-item" data-example="weather">
+                    <div class="example-title">🌤️ Weather Widget</div>
+                    <div class="example-desc">Widget cuaca sederhana</div>
+                </div>
+            </div>
+            
+            <div class="display-area">
+                <div class="display-header">
+                    <div class="display-title" id="currentTitle">🔘 Animated Button</div>
+                    <button class="code-toggle" onclick="toggleCode()">👁️ Lihat Kode</button>
+                </div>
+                
+                <div class="demo-container" id="demoContainer">
+                    <div style="text-align: center;">
+                        <button class="animated-button" onclick="alert('Tombol diklik!')">Klik Saya!</button>
+                        <p style="margin-top: 20px; color: #666;">Hover mouse di atas tombol untuk melihat efek animasi</p>
+                    </div>
+                </div>
+                
+                <div class="code-container" id="codeContainer">
+                    <div id="codeContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk contoh modal -->
+    <div id="exampleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>🎉 Ini adalah Modal!</h2>
+            <p>Modal adalah jendela pop-up yang muncul di atas konten utama.</p>
+            <button class="animated-button" onclick="closeModal()">Tutup Modal</button>
+        </div>
+    </div>
+
+    <script>
+        const examples = {
+            button: {
+                title: '🔘 Animated Button',
+                demo: `
+                    <div style="text-align: center;">
+                        <button class="animated-button" onclick="alert('Tombol diklik!')">Klik Saya!</button>
+                        <p style="margin-top: 20px; color: #666;">Hover mouse di atas tombol untuk melihat efek animasi</p>
+                    </div>
+                `,
+                code: `/* CSS untuk Animated Button */
+.animated-button {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.animated-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* HTML */
+<button class="animated-button" onclick="alert('Tombol diklik!')">
+    Klik Saya!
+</button>`
+            },
+            card: {
+                title: '🃏 Flip Card',
+                demo: `
+                    <div class="card-flip">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <p>Hover untuk membalik!</p>
+                            </div>
+                            <div class="card-back">
+                                <p>Sisi belakang kartu!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="text-align: center; color: #666; margin-top: 20px;">Arahkan mouse ke kartu untuk melihat efek flip</p>
+                `,
+                code: `/* CSS untuk Flip Card */
+.card-flip {
+    background-color: transparent;
+    width: 200px;
+    height: 200px;
+    perspective: 1000px;
+    margin: 20px auto;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.card-flip:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+
+.card-front {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+}
+
+.card-back {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    transform: rotateY(180deg);
+}`
+            },
+            loading: {
+                title: '⏳ Loading Spinner',
+                demo: `
+                    <div style="text-align: center;">
+                        <div class="loading-spinner"></div>
+                        <p style="color: #666; margin-top: 20px;">Loading spinner dengan animasi CSS</p>
+                        <button class="animated-button" onclick="toggleSpinner()" style="margin-top: 15px;">Toggle Spinner</button>
+                    </div>
+                `,
+                code: `/* CSS untuk Loading Spinner */
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* HTML */
+<div class="loading-spinner"></div>`
+            },
+            progress: {
+                title: '📊 Progress Bar',
+                demo: `
+                    <div style="text-align: center;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p style="color: #666; margin: 20px 0;">Progress: <span id="progressText">0%</span></p>
+                        <button class="animated-button" onclick="updateProgress()">Update Progress</button>
+                        <button class="animated-button" onclick="resetProgress()" style="margin-left: 10px;">Reset</button>
+                    </div>
+                `,
+                code: `/* CSS untuk Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+/* JavaScript */
+function updateProgress() {
+    const progress = Math.floor(Math.random() * 101);
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('progressText').textContent = progress + '%';
+}`
+            },
+            modal: {
+                title: '🪟 Modal Dialog',
+                demo: `
+                    <div style="text-align: center;">
+                        <button class="animated-button" onclick="openModal()">Buka Modal</button>
+                        <p style="color: #666; margin-top: 20px;">Klik tombol untuk membuka modal dialog</p>
+                    </div>
+                `,
+                code: `/* CSS untuk Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* JavaScript */
+function openModal() {
+    document.getElementById('exampleModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('exampleModal').style.display = 'none';
+}`
+            },
+            tooltip: {
+                title: '💬 Tooltip',
+                demo: `
+                    <div style="text-align: center; padding: 50px;">
+                        <div class="tooltip">Hover di sini untuk tooltip
+                            <span class="tooltiptext">Ini adalah tooltip!</span>
+                        </div>
+                        <br><br>
+                        <div class="tooltip">Tooltip lainnya
+                            <span class="tooltiptext">Tooltip kedua</span>
+                        </div>
+                        <p style="color: #666; margin-top: 30px;">Arahkan mouse ke teks untuk melihat tooltip</p>
+                    </div>
+                `,
+                code: `/* CSS untuk Tooltip */
+.tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* HTML */
+<div class="tooltip">Hover di sini
+    <span class="tooltiptext">Ini adalah tooltip!</span>
+</div>`
+            },
+            accordion: {
+                title: '📁 Accordion',
+                demo: `
+                    <div>
+                        <button class="accordion" onclick="toggleAccordion(this)">Bagian 1</button>
+                        <div class="panel">
+                            <p>Konten dari bagian pertama accordion. Ini adalah contoh teks yang bisa diperluas dan disembunyikan.</p>
+                        </div>
+                        
+                        <button class="accordion" onclick="toggleAccordion(this)">Bagian 2</button>
+                        <div class="panel">
+                            <p>Konten dari bagian kedua. Accordion sangat berguna untuk mengorganisir informasi dalam ruang yang terbatas.</p>
+                        </div>
+                        
+                        <button class="accordion" onclick="toggleAccordion(this)">Bagian 3</button>
+                        <div class="panel">
+                            <p>Konten dari bagian ketiga. Setiap bagian bisa dibuka dan ditutup secara independen.</p>
+                        </div>
+                    </div>
+                `,
+                code: `/* CSS untuk Accordion */
+.accordion {
+    background-color: #eee;
+    color: #444;
+    cursor: pointer;
+    padding: 18px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 15px;
+    transition: 0.4s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+.accordion.active, .accordion:hover {
+    background-color: #ccc;
+}
+
+.panel {
+    padding: 0 18px;
+    background-color: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+    border-radius: 0 0 5px 5px;
+}
+
+/* JavaScript */
+function toggleAccordion(element) {
+    element.classList.toggle("active");
+    var panel = element.nextElementSibling;
+    if (panel.style.maxHeight) {
+        panel.style.maxHeight = null;
+    } else {
+        panel.style.maxHeight = panel.scrollHeight + "px";
+    }
+}`
+            },
+            tabs: {
+                title: '📑 Tab Navigation',
+                demo: `
+                    <div>
+                        <div class="tabs">
+                            <button class="tab active" onclick="openTab(event, 'tab1')">Tab 1</button>
+                            <button class="tab" onclick="openTab(event, 'tab2')">Tab 2</button>
+                            <button class="tab" onclick="openTab(event, 'tab3')">Tab 3</button>
+                        </div>
+                        
+                        <div id="tab1" class="tabcontent active">
+                            <h3>Konten Tab 1</h3>
+                            <p>Ini adalah konten dari tab pertama. Tab navigation memungkinkan pengguna untuk beralih antara berbagai bagian konten.</p>
+                        </div>
+                        
+                        <div id="tab2" class="tabcontent">
+                            <h3>Konten Tab 2</h3>
+                            <p>Konten tab kedua di sini. Setiap tab bisa berisi konten yang berbeda dan unik.</p>
+                        </div>
+                        
+                        <div id="tab3" class="tabcontent">
+                            <h3>Konten Tab 3</h3>
+                            <p>Dan ini adalah konten dari tab ketiga. Tab sangat berguna untuk mengorganisir informasi.</p>
+                        </div>
+                    </div>
+                `,
+                code: `/* CSS untuk Tabs */
+.tabs {
+    display: flex;
+    background-color: #f1f1f1;
+    border-radius: 10px 10px 0 0;
+}
+
+.tab {
+    background-color: inherit;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    transition: 0.3s;
+    flex: 1;
+}
+
+.tab:hover {
+    background-color: #ddd;
+}
+
+.tab.active {
+    background-color: #ccc;
+}
+
+.tabcontent {
+    display: none;
+    padding: 20px;
+    background-color: white;
+    border-radius: 0 0 10px 10px;
+}
+
+.tabcontent.active {
+    display: block;
+}
+
+/* JavaScript */
+function openTab(evt, tabName) {
+    var i, tabcontent, tabs;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+    }
+    tabs = document.getElementsByClassName("tab");
+    for (i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active");
+    }
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}`
+            },
+            slider: {
+                title: '🎚️ Range Slider',
+                demo: `
+                    <div style="text-align: center;">
+                        <p style="color: #666; margin-bottom: 20px;">Geser slider untuk mengubah nilai</p>
+                        <input type="range" min="0" max="100" value="50" class="slider" id="rangeSlider" oninput="updateSliderValue(this.value)">
+                        <p style="margin-top: 20px;">Nilai: <span id="sliderValue" style="font-weight: bold; color: #4facfe;">50</span></p>
+                        <div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                            <p style="color: #666;">Contoh penggunaan: Mengatur volume, brightness, atau nilai lainnya</p>
+                        </div>
+                    </div>
+                `,
+                code: `/* CSS untuk Range Slider */
+.slider {
+    width: 100%;
+    height: 25px;
+    border-radius: 5px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    margin: 20px 0;
+}
+
+.slider:hover {
+    opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #4facfe;
+    cursor: pointer;
+}
+
+/* JavaScript */
+function updateSliderValue(value) {
+    document.getElementById('sliderValue').textContent = value;
+}
+
+/* HTML */
+<input type="range" min="0" max="100" value="50" 
+       class="slider" oninput="updateSliderValue(this.value)">`
+            },
+            colorpicker: {
+                title: '🎨 Color Picker',
+                demo: `
+                    <div class="color-picker-demo">
+                        <p style="color: #666; margin-bottom: 20px;">Pilih warna untuk mengubah lingkaran</p>
+                        <input type="color" id="colorPicker" value="#4facfe" onchange="updateColor(this.value)" style="width: 60px; height: 60px; border: none; border-radius: 50%; cursor: pointer;">
+                        <div class="color-display" id="colorDisplay" style="background-color: #4facfe;"></div>
+                        <p>Warna terpilih: <span id="colorCode" style="font-weight: bold;">#4facfe</span></p>
+                    </div>
+                `,
+                code: `/* CSS untuk Color Picker */
+.color-picker-demo {
+    text-align: center;
+    padding: 20px;
+}
+
+.color-display {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 20px auto;
+    border: 3px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+/* JavaScript */
+function updateColor(color) {
+    document.getElementById('colorDisplay').style.backgroundColor = color;
+    document.getElementById('colorCode').textContent = color;
+}
+
+/* HTML */
+<input type="color" id="colorPicker" value="#4facfe" 
+       onchange="updateColor(this.value)">
+<div class="color-display" id="colorDisplay"></div>`
+            },
+            dragdrop: {
+                title: '🖱️ Drag & Drop',
+                demo: `
+                    <div>
+                        <p style="text-align: center; color: #666; margin-bottom: 20px;">Drag item ke area drop</p>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <span class="draggable-item" draggable="true" ondragstart="drag(event)" id="drag1">📦 Item 1</span>
+                            <span class="draggable-item" draggable="true" ondragstart="drag(event)" id="drag2">🎁 Item 2</span>
+                            <span class="draggable-item" draggable="true" ondragstart="drag(event)" id="drag3">📋 Item 3</span>
+                        </div>
+                        <div class="drag-drop-area" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                            <p>Drop area - Letakkan item di sini</p>
+                            <div id="droppedItems"></div>
+                        </div>
+                    </div>
+                `,
+                code: `/* CSS untuk Drag & Drop */
+.drag-drop-area {
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+.drag-drop-area.dragover {
+    border-color: #4facfe;
+    background-color: #f0f8ff;
+}
+
+.draggable-item {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: inline-block;
+    margin: 10px;
+    cursor: move;
+    user-select: none;
+}
+
+/* JavaScript */
+function allowDrop(ev) {
+    ev.preventDefault();
+}
+
+function drag(ev) {
+    ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev) {
+    ev.preventDefault();
+    var data = ev.dataTransfer.getData("text");
+    var draggedElement = document.getElementById(data);
+    ev.target.appendChild(draggedElement.cloneNode(true));
+}`
+            },
+            calculator: {
+                title: '🧮 Calculator',
+                demo: `
+                    <div class="calculator">
+                        <div class="calc-display" id="calcDisplay">0</div>
+                        <div class="calc-buttons">
+                            <button class="calc-btn" onclick="clearCalc()">C</button>
+                            <button class="calc-btn" onclick="deleteLast()">⌫</button>
+                            <button class="calc-btn operator" onclick="appendToCalc('/')">/</button>
+                            <button class="calc-btn operator" onclick="appendToCalc('*')">×</button>
+                            
+                            <button class="calc-btn" onclick="appendToCalc('7')">7</button>
+                            <button class="calc-btn" onclick="appendToCalc('8')">8</button>
+                            <button class="calc-btn" onclick="appendToCalc('9')">9</button>
+                            <button class="calc-btn operator" onclick="appendToCalc('-')">-</button>
+                            
+                            <button class="calc-btn" onclick="appendToCalc('4')">4</button>
+                            <button class="calc-btn" onclick="appendToCalc('5')">5</button>
+                            <button class="calc-btn" onclick="appendToCalc('6')">6</button>
+                            <button class="calc-btn operator" onclick="appendToCalc('+')">+</button>
+                            
+                            <button class="calc-btn" onclick="appendToCalc('1')">1</button>
+                            <button class="calc-btn" onclick="appendToCalc('2')">2</button>
+                            <button class="calc-btn" onclick="appendToCalc('3')">3</button>
+                            <button class="calc-btn operator" onclick="calculateResult()" style="grid-row: span 2;">=</button>
+                            
+                            <button class="calc-btn" onclick="appendToCalc('0')" style="grid-column: span 2;">0</button>
+                            <button class="calc-btn" onclick="appendToCalc('.')">.</button>
+                        </div>
+                    </div>
+                `,
+                code: `/* CSS untuk Calculator */
+.calculator {
+    background: #333;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.calc-display {
+    background: #000;
+    color: #fff;
+    font-size: 2rem;
+    padding: 20px;
+    text-align: right;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-btn {
+    background: #666;
+    color: white;
+    border: none;
+    padding: 20px;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.calc-btn.operator {
+    background: #ff9500;
+}
+
+/* JavaScript */
+let calcInput = '';
+function appendToCalc(value) {
+    calcInput += value;
+    document.getElementById('calcDisplay').textContent = calcInput || '0';
+}
+
+function calculateResult() {
+    try {
+        calcInput = eval(calcInput.replace('×', '*')).toString();
+        document.getElementById('calcDisplay').textContent = calcInput;
+    } catch (error) {
+        document.getElementById('calcDisplay').textContent = 'Error';
+        calcInput = '';
+    }
+}`
+            },
+            gallery: {
+                title: '🖼️ Image Gallery',
+                demo: `
+                    <div>
+                        <p style="text-align: center; color: #666; margin-bottom: 20px;">Galeri gambar responsif dengan efek hover</p>
+                        <div class="image-gallery">
+                            <div class="gallery-item" onclick="showGalleryItem('🌅')">🌅</div>
+                            <div class="gallery-item" onclick="showGalleryItem('🏔️')">🏔️</div>
+                            <div class="gallery-item" onclick="showGalleryItem('🌊')">🌊</div>
+                            <div class="gallery-item" onclick="showGalleryItem('🌸')">🌸</div>
+                            <div class="gallery-item" onclick="showGalleryItem('🌙')">🌙</div>
+                            <div class="gallery-item" onclick="showGalleryItem('⭐')">⭐</div>
+                        </div>
+                        <p style="text-align: center; color: #666; margin-top: 20px;">Klik pada item untuk melihat detail</p>
+                        <div id="galleryDetail" style="text-align: center; margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px; display: none;">
+                            <h3>Detail Item</h3>
+                            <p id="galleryDetailText"></p>
+                        </div>
+                    </div>
+                `,
+                code: `/* CSS untuk Image Gallery */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+/* JavaScript */
+function showGalleryItem(item) {
+    document.getElementById('galleryDetail').style.display = 'block';
+    document.getElementById('galleryDetailText').textContent = 
+        'Anda memilih item: ' + item;
+}
+
+/* HTML */
+<div class="image-gallery">
+    <div class="gallery-item" onclick="showGalleryItem('🌅')">🌅</div>
+    <!-- More gallery items... -->
+</div>`
+            },
+            weather: {
+                title: '🌤️ Weather Widget',
+                demo: `
+                    <div class="weather-widget">
+                        <h2>🌤️ Cuaca Hari Ini</h2>
+                        <div class="weather-temp" id="weatherTemp">25°C</div>
+                        <div class="weather-desc" id="weatherDesc">Cerah Berawan</div>
+                        <div style="margin-top: 20px;">
+                            <p>📍 Jakarta, Indonesia</p>
+                            <p>💨 Angin: 15 km/h</p>
+                            <p>💧 Kelembaban: 65%</p>
+                        </div>
+                        <button class="animated-button" onclick="updateWeather()" style="margin-top: 20px; background: rgba(255,255,255,0.2);">🔄 Update Cuaca</button>
+                    </div>
+                `,
+                code: `/* CSS untuk Weather Widget */
+.weather-widget {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.weather-temp {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.weather-desc {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* JavaScript */
+function updateWeather() {
+    const temps = ['22°C', '25°C', '28°C', '30°C', '18°C'];
+    const conditions = ['Cerah', 'Berawan', 'Hujan Ringan', 'Cerah Berawan'];
+    
+    const randomTemp = temps[Math.floor(Math.random() * temps.length)];
+    const randomCondition = conditions[Math.floor(Math.random() * conditions.length)];
+    
+    document.getElementById('weatherTemp').textContent = randomTemp;
+    document.getElementById('weatherDesc').textContent = randomCondition;
+}
+
+/* HTML */
+<div class="weather-widget">
+    <h2>🌤️ Cuaca Hari Ini</h2>
+    <div class="weather-temp">25°C</div>
+    <div class="weather-desc">Cerah Berawan</div>
+</div>`
+            }
+        };
+
+        let currentProgress = 0;
+        let calcInput = '';
+
+        function showExample(exampleKey) {
+            const example = examples[exampleKey];
+            if (!example) return;
+
+            // Update title
+            document.getElementById('currentTitle').textContent = example.title;
+            
+            // Update demo
+            document.getElementById('demoContainer').innerHTML = example.demo;
+            
+            // Update code
+            document.getElementById('codeContent').textContent = example.code;
+            
+            // Update active state
+            document.querySelectorAll('.example-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-example="${exampleKey}"]`).classList.add('active');
+            
+            // Hide code container
+            document.getElementById('codeContainer').classList.remove('show');
+        }
+
+        function toggleCode() {
+            const codeContainer = document.getElementById('codeContainer');
+            const button = document.querySelector('.code-toggle');
+            
+            if (codeContainer.classList.contains('show')) {
+                codeContainer.classList.remove('show');
+                button.textContent = '👁️ Lihat Kode';
+            } else {
+                codeContainer.classList.add('show');
+                button.textContent = '🙈 Sembunyikan Kode';
+            }
+        }
+
+        // Event listeners
+        document.querySelectorAll('.example-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const exampleKey = item.getAttribute('data-example');
+                showExample(exampleKey);
+            });
+        });
+
+        // Functions for examples
+        function toggleSpinner() {
+            const spinner = document.querySelector('.loading-spinner');
+            spinner.style.display = spinner.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function updateProgress() {
+            const progress = Math.floor(Math.random() * 101);
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '%';
+        }
+
+        function resetProgress() {
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressText').textContent = '0%';
+        }
+
+        function openModal() {
+            document.getElementById('exampleModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('exampleModal').style.display = 'none';
+        }
+
+        function toggleAccordion(element) {
+            element.classList.toggle("active");
+            var panel = element.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        }
+
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabs;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tabs = document.getElementsByClassName("tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function updateSliderValue(value) {
+            document.getElementById('sliderValue').textContent = value;
+        }
+
+        function updateColor(color) {
+            document.getElementById('colorDisplay').style.backgroundColor = color;
+            document.getElementById('colorCode').textContent = color;
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var draggedElement = document.getElementById(data);
+            if (draggedElement) {
+                var clone = draggedElement.cloneNode(true);
+                clone.id = draggedElement.id + '_dropped_' + Date.now();
+                document.getElementById('droppedItems').appendChild(clone);
+            }
+        }
+
+        function dragEnter(ev) {
+            ev.target.classList.add('dragover');
+        }
+
+        function dragLeave(ev) {
+            ev.target.classList.remove('dragover');
+        }
+
+        // Calculator functions
+        function appendToCalc(value) {
+            if (calcInput === '0' && value !== '.') {
+                calcInput = value;
+            } else {
+                calcInput += value;
+            }
+            document.getElementById('calcDisplay').textContent = calcInput || '0';
+        }
+
+        function clearCalc() {
+            calcInput = '';
+            document.getElementById('calcDisplay').textContent = '0';
+        }
+
+        function deleteLast() {
+            calcInput = calcInput.slice(0, -1);
+            document.getElementById('calcDisplay').textContent = calcInput || '0';
+        }
+
+        function calculateResult() {
+            try {
+                const result = eval(calcInput.replace('×', '*'));
+                calcInput = result.toString();
+                document.getElementById('calcDisplay').textContent = calcInput;
+            } catch (error) {
+                document.getElementById('calcDisplay').textContent = 'Error';
+                calcInput = '';
+            }
+        }
+
+        function showGalleryItem(item) {
+            document.getElementById('galleryDetail').style.display = 'block';
+            document.getElementById('galleryDetailText').textContent = 'Anda memilih item: ' + item;
+        }
+
+        function updateWeather() {
+            const temps = ['22°C', '25°C', '28°C', '30°C', '18°C'];
+            const conditions = ['Cerah', 'Berawan', 'Hujan Ringan', 'Cerah Berawan', 'Mendung'];
+            
+            const randomTemp = temps[Math.floor(Math.random() * temps.length)];
+            const randomCondition = conditions[Math.floor(Math.random() * conditions.length)];
+            
+            document.getElementById('weatherTemp').textContent = randomTemp;
+            document.getElementById('weatherDesc').textContent = randomCondition;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('exampleModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982ebb0ec5fbaeb9',t:'MTc1ODUxMTkwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
